@@ -1,7 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "../components/header/header";
-import Footer from "../components/header/Footer";
+import Footer from "../components/Footer/Footer";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,9 +33,13 @@ const linksArray = [
     path: "/test-page",
   },
   {
-    title: "Todo app",
-    path:"/Todo",
-  }
+    title: "todo app",
+    path:"/todo",
+  },
+  {
+  title: "Product ",
+  path: "/products",
+}
 ];
 
 export default function RootLayout({ children }) {

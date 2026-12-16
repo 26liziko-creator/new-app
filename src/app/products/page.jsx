@@ -2,50 +2,41 @@ import React, { Suspense } from "react";
 import styles from "./page.module.css";
 import ProductCard from "@/components/ProductCard/ProductCard";
 
-export const instant = false;
-const ProductPage = async ({ params, searchParams }) => {
-  // "use cache";
-  // query parameter:
-  // ?category=ელექტრო
+const ProductList = async ({ searchParams }) => {
   const { category } = await searchParams;
-  // ჩვენი api:
-  // http://localhost:3000/api/products?category=${category}
 
-  // სერვერის მხარეს fetching:
-  const products = await fetch(`http://localhost:3000/api/products?category=${category}`);
-  const parsedData = await products.json();
+  // თუ category არ არის, URL-ში "undefined" აღარ ჩაიწერება
+  const query = category ? `?category=${encodeURIComponent(category)}` : "";
+  const res = await fetch(`http://localhost:3000/api/products${query}`);
 
-  // console.log(parsedData[0]);
+  if (!res.ok) {
+    throw new Error(`API error: ${res.status}`);
+  }
 
-  //client-ის მხარის fetching:
-  // const [products, setProducts] = useState(null);
+  const products = await res.json();
 
-  // const getData = async () => {
-  //   const data = await fetch("https://fakestoreapi.com/products");
-  //   const parsedData = await data.json();
-  //   setProducts(parsedData);
-  // };
+  return (
+    <div className={styles.productListCont}>
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          title={product.title}
+          id={product.id}
+          imageUrl={product.image}
+          price={product.price}
+        />
+      ))}
+    </div>
+  );
+};
 
-  // useEffect(() => {
-  //   getData();
-  // }, []);
-
+const ProductPage = ({ searchParams }) => {
   return (
     <main className={styles.mainCont}>
       <h1>Product List:</h1>
-      <div className={styles.productListCont}>
-        {parsedData?.map((product, index, array) => {
-          return (
-            <ProductCard
-              key={product.id}
-              title={product.title}
-              id={product.id}
-              imageUrl={product.image}
-              price={product.price}
-            />
-          );
-        })}
-      </div>
+      <Suspense fallback={<p>იტვირთება...</p>}>
+        <ProductList searchParams={searchParams} />
+      </Suspense>
     </main>
   );
 };

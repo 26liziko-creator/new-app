@@ -1,5 +1,6 @@
-import styles from "./Footer.module.css"
+"use client";
 
+import React from "react";
 
 const Footer = () => {
   return (

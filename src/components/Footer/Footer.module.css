@@ -1,4 +1,7 @@
 .Footer{
   display: flex;
     text-align: center;
+    justify-content: center;
+    font-size: larger;
+    font-weight: 600;
 }

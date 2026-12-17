@@ -15,7 +15,7 @@ const ProductCard = ({ title, id, imageUrl, price }) => {
     >
       <Image
         src={loadError ? "/image-placeholder.png" : imageUrl}
-        alt="Product Image"
+        alt={title}
         width={250}
         height={300}
         loading="eager"

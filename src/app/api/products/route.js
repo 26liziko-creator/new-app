@@ -38,7 +38,7 @@ export async function DELETE(req) {
   try {
     const result = await deleteProduct(id);
 
-    return NextResponse.json(result, { status: 410 });
+    return NextResponse.json(result, { status: 401 });
   } catch (error) {
     return NextResponse.json({ message: error.message }, { status: 500 });
   }

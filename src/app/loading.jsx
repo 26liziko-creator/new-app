@@ -1,8 +1,11 @@
-import React from"react"
+import React from "react";
 
-const Loading =()=>{
-    <div>return classname ="LoaderCont"
-    <h2>Loading...</h2>
-    </div>
-}
-export default Loading
+const Loading = () => {
+    return (
+        <div className="LoaderCont">
+            <h2>Loading...</h2>
+        </div>
+    );
+};
+
+export default Loading;

@@ -2,7 +2,7 @@ import readData from "./readData";
 import writeData from "./writeData";
 
 const createProduct = async ({title, description, price, image, category}) => {
-  if ((!title, !description, !price, !image, !category))
+ if (!title || !description || !price || !image || !category)
     throw new Error("title, description, price, image and category are mandatory!");
 
   try {

@@ -7,7 +7,7 @@ const writeData = (dataArray) => {
   const dbPath = join(process.cwd(), "src", "lib", "products", "db.json");
   const jsonData = JSON.stringify(dataArray);
   
-  return new Promise(async (resolve, reject) => {
+  return new Promise((resolve, reject) => {
     writeFile(dbPath, jsonData, (err) => {
       if (err) {
         reject(err);

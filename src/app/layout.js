@@ -25,16 +25,8 @@ const linksArray = [
     path: "/",
   },
   {
-    title: "About",
-    path: "/about",
-  },
-  {
-    title: "Test page",
-    path: "/test-page",
-  },
-  {
-    title: "todo app",
-    path:"/todo",
+    title: "Contact",
+    path: "/contact",
   },
   {
   title: "Product ",

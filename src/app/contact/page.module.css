@@ -1,0 +1,122 @@
+.contact {
+  width: 100%;
+  min-height: 70vh;
+  padding: 29px ;
+  background-color: white;
+}
+
+.title{
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.title h1 {
+  font-size: 38px;
+  color: #171717;
+  margin-bottom: 15px;
+}
+
+.title p {
+  font-size: 17px;
+  color: #686868;
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.card {
+  width: 250px;
+  min-height: 140px;
+  padding: 25px;
+  background-color: #f7f8fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.card h2 {
+  font-size: 20px;
+  color: #123b63;
+}
+
+.card p {
+  font-size: 16px;
+  color: #555;
+}
+
+
+.products {
+  text-align: center;
+  padding: 75px 20px 0px;
+}
+
+.products h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.products p {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.productsButton {
+  display: inline-block;
+  background: #171717;
+  color: white;
+  padding: 14px 35px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.productsButton:hover {
+  background: #444;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+  .contact {
+    padding: 35px 5%;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .info {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 350px;
+  }
+}

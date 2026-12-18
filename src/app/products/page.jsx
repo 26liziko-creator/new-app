@@ -6,7 +6,6 @@ import Image from "next/image";
 const ProductList = async ({ searchParams }) => {
   const { category } = await searchParams;
 
-  // თუ category არ არის, URL-ში "undefined" აღარ ჩაიწერება
   const query = category ? `?category=${encodeURIComponent(category)}` : "";
   const res = await fetch(`http://localhost:3000/api/products${query}`);
 
